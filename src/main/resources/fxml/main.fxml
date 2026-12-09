@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.wildfire.controller.MainController"
+            prefWidth="1200.0" prefHeight="750.0"
+            styleClass="root-pane">
+
+    <!-- Top header bar -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="header-bar">
+            <padding>
+                <Insets top="18.0" right="28.0" bottom="18.0" left="28.0"/>
+            </padding>
+            <Label text="WILDFIRE" styleClass="header-brand"/>
+            <Label text="|" styleClass="header-separator"/>
+            <Label text="Forest Fire Reporting &amp; Detection System" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Environment Monitoring Console" styleClass="header-tag"/>
+        </HBox>
+    </top>
+
+    <!-- Center welcome content -->
+    <center>
+        <VBox alignment="CENTER" spacing="18.0" styleClass="content-area">
+            <padding>
+                <Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/>
+            </padding>
+
+            <Label text="Welcome" styleClass="welcome-heading" fx:id="welcomeLabel"/>
+            <Label text="Wildfire Forest Fire Reporting and Detection System"
+                   styleClass="welcome-title"/>
+            <Label text="A centralized platform for monitoring, reporting, and responding to wildfire incidents."
+                   wrapText="true" maxWidth="720.0" styleClass="welcome-subtitle" fx:id="subtitleLabel"/>
+
+            <HBox alignment="CENTER" spacing="24.0">
+                <padding>
+                    <Insets top="30.0" right="0.0" bottom="0.0" left="0.0"/>
+                </padding>
+                <VBox alignment="CENTER" spacing="8.0" styleClass="info-card">
+                    <padding>
+                        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
+                    </padding>
+                    <Label text="Report" styleClass="card-title"/>
+                    <Label text="Capture and submit wildfire incidents quickly and accurately."
+                           wrapText="true" maxWidth="220.0" styleClass="card-body"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="8.0" styleClass="info-card">
+                    <padding>
+                        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
+                    </padding>
+                    <Label text="Detect" styleClass="card-title"/>
+                    <Label text="Monitor signals and detection inputs for early warning."
+                           wrapText="true" maxWidth="220.0" styleClass="card-body"/>
+                </VBox>
+                <VBox alignment="CENTER" spacing="8.0" styleClass="info-card">
+                    <padding>
+                        <Insets top="24.0" right="28.0" bottom="24.0" left="28.0"/>
+                    </padding>
+                    <Label text="Respond" styleClass="card-title"/>
+                    <Label text="Coordinate response and administration from one console."
+                           wrapText="true" maxWidth="220.0" styleClass="card-body"/>
+                </VBox>
+            </HBox>
+        </VBox>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer-bar">
+            <padding>
+                <Insets top="12.0" right="20.0" bottom="12.0" left="20.0"/>
+            </padding>
+            <Label text="Phase 1 — Project Setup &amp; Architecture | JavaFX + Spring Boot + PostgreSQL"
+                   styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>

@@ -8,11 +8,11 @@
 		<version>4.2.0</version>
 		<relativePath/> <!-- lookup parent from repository -->
 	</parent>
-	<groupId>com.forestfire</groupId>
-	<artifactId>forestfire_app</artifactId>
+	<groupId>com.wildfire</groupId>
+	<artifactId>wildfire-app</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
-	<name/>
-	<description/>
+	<name>Wildfire Forest Fire Reporting and Detection System</name>
+	<description>Desktop application for wildfire reporting, detection, and administration.</description>
 	<url/>
 	<licenses>
 		<license/>
@@ -29,72 +29,95 @@
 	<properties>
 		<java.version>21</java.version>
 		<javafx.version>21.0.2</javafx.version>
+		<maven.compiler.release>21</maven.compiler.release>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 	</properties>
 	<dependencies>
+		<!-- Spring Boot core / web / persistence -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-data-jpa</artifactId>
 		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-security</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc</artifactId>
-		</dependency>
 
+		<!-- PostgreSQL JDBC driver -->
 		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
 		</dependency>
+
+		<!-- JavaFX (desktop UI) -->
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-controls</artifactId>
+			<version>${javafx.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-fxml</artifactId>
+			<version>${javafx.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>org.openjfx</groupId>
+			<artifactId>javafx-graphics</artifactId>
+			<version>${javafx.version}</version>
+		</dependency>
+
+		<!-- Developer tooling -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-data-jpa-test</artifactId>
-			<scope>test</scope>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
 		</dependency>
+
+		<!-- Testing -->
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-security-test</artifactId>
+			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- In-memory DB for context-loading tests (no live PostgreSQL required) -->
 		<dependency>
-			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-webmvc-test</artifactId>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
 			<scope>test</scope>
-		</dependency>
-		<!-- JavaFX -->
-		<dependency>
-    		<groupId>org.openjfx</groupId>
-    		<artifactId>javafx-controls</artifactId>
-    		<version>${javafx.version}</version>
-		</dependency>
-		<dependency>
-    		<groupId>org.openjfx</groupId>
-    		<artifactId>javafx-fxml</artifactId>
-    		<version>${javafx.version}</version>
-		</dependency>
-		<dependency>
-    		<groupId>org.openjfx</groupId>
-    		<artifactId>javafx-graphics</artifactId>
-    		<version>${javafx.version}</version>
 		</dependency>
 	</dependencies>
 
 	<build>
 		<plugins>
+			<!-- Java 21 compilation -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<release>${maven.compiler.release}</release>
+				</configuration>
+			</plugin>
+
+			<!-- Spring Boot packaging / run support -->
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<!-- JavaFX Application class that bootstraps Spring -->
+					<mainClass>com.wildfire.WildfireApplication</mainClass>
+				</configuration>
 			</plugin>
+
+			<!-- JavaFX run support: mvn javafx:run -->
 			<plugin>
-    			<groupId>org.openjfx</groupId>
-    			<artifactId>javafx-maven-plugin</artifactId>
-    			<version>0.0.8</version>
-    			<configuration>
-        			<mainClass>com.forestfire.forestfire_app.JavaFxApplication</mainClass>
-    			</configuration>
+				<groupId>org.openjfx</groupId>
+				<artifactId>javafx-maven-plugin</artifactId>
+				<version>0.0.8</version>
+				<configuration>
+					<mainClass>com.wildfire.WildfireApplication</mainClass>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>

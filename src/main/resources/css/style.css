@@ -1,0 +1,114 @@
+
+/* ---- Root / global ---- */
+.root-pane {
+    -fx-background-color: #f4f8f4;
+    -fx-font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+}
+
+/* ---- Header ---- */
+.header-bar {
+    -fx-background-color: linear-gradient(to right, #1b4332, #2d6a4f);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.25), 8, 0, 0, 2);
+}
+
+.header-brand {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-letter-spacing: 2px;
+}
+
+.header-separator {
+    -fx-text-fill: #95d5b2;
+    -fx-font-size: 20px;
+}
+
+.header-title {
+    -fx-text-fill: #d8f3dc;
+    -fx-font-size: 16px;
+    -fx-font-weight: normal;
+}
+
+.header-tag {
+    -fx-text-fill: #b7e4c7;
+    -fx-font-size: 13px;
+    -fx-font-style: italic;
+}
+
+/* ---- Content / welcome ---- */
+.content-area {
+    -fx-background-color: #f4f8f4;
+}
+
+.welcome-heading {
+    -fx-text-fill: #2d6a4f;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-transform: uppercase;
+}
+
+.welcome-title {
+    -fx-text-fill: #1b4332;
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+}
+
+.welcome-subtitle {
+    -fx-text-fill: #4a4a4a;
+    -fx-font-size: 16px;
+    -fx-text-alignment: center;
+}
+
+/* ---- Info cards ---- */
+.info-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b7e4c7;
+    -fx-border-width: 1px;
+    -fx-border-radius: 8px;
+    -fx-background-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(27, 67, 50, 0.10), 10, 0, 0, 3);
+    -fx-min-width: 240px;
+    -fx-min-height: 150px;
+}
+
+.card-title {
+    -fx-text-fill: #1b4332;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.card-body {
+    -fx-text-fill: #555555;
+    -fx-font-size: 13px;
+    -fx-text-alignment: center;
+}
+
+/* ---- Footer ---- */
+.footer-bar {
+    -fx-background-color: #e9f5ec;
+    -fx-border-color: #b7e4c7;
+    -fx-border-width: 1px 0 0 0;
+}
+
+.footer-text {
+    -fx-text-fill: #52796f;
+    -fx-font-size: 12px;
+}
+
+/* ---- Placeholder screens (login/admin) ---- */
+.placeholder-screen {
+    -fx-background-color: #f4f8f4;
+}
+
+.placeholder-title {
+    -fx-text-fill: #1b4332;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.placeholder-body {
+    -fx-text-fill: #555555;
+    -fx-font-size: 14px;
+    -fx-text-alignment: center;
+}
