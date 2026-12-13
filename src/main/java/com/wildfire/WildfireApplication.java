@@ -21,7 +21,8 @@ public class WildfireApplication extends Application {
 
     @Override
     public void start(Stage primaryStage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/main.fxml"));
+        // Start at login screen; main screen is shown after successful authentication.
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/login.fxml"));
         // Delegate controller creation to Spring so @Component/@Controller beans are injectable.
         loader.setControllerFactory(applicationContext::getBean);
 
@@ -34,7 +35,7 @@ public class WildfireApplication extends Application {
             scene.getStylesheets().add(stylesheet.toExternalForm());
         }
 
-        primaryStage.setTitle("Wildfire Forest Fire Reporting and Detection System");
+        primaryStage.setTitle("Wildfire Forest Fire Reporting and Detection System - Login");
         primaryStage.setMinWidth(1000);
         primaryStage.setMinHeight(650);
         primaryStage.setScene(scene);

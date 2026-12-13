@@ -112,3 +112,89 @@
     -fx-font-size: 14px;
     -fx-text-alignment: center;
 }
+
+/* ---- Login / session (Phase 3) ---- */
+.login-card {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #b7e4c7;
+    -fx-border-width: 1px;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-effect: dropshadow(gaussian, rgba(27, 67, 50, 0.14), 14, 0, 0, 4);
+}
+
+.login-title {
+    -fx-text-fill: #1b4332;
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+}
+
+.login-subtitle {
+    -fx-text-fill: #52796f;
+    -fx-font-size: 13px;
+}
+
+.form-label {
+    -fx-text-fill: #1b4332;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.form-input {
+    -fx-background-color: #f7fbf8;
+    -fx-border-color: #95d5b2;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 10px;
+    -fx-font-size: 14px;
+}
+
+.form-input:focused {
+    -fx-border-color: #2d6a4f;
+    -fx-background-color: #ffffff;
+}
+
+.primary-button {
+    -fx-background-color: #2d6a4f;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-padding: 10px 20px;
+    -fx-background-radius: 5px;
+    -fx-cursor: hand;
+}
+
+.primary-button:hover { -fx-background-color: #1b4332; }
+.primary-button:disabled { -fx-opacity: 0.7; }
+
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #d8f3dc;
+    -fx-border-color: #b7e4c7;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 14px;
+    -fx-cursor: hand;
+}
+.secondary-button:hover { -fx-background-color: rgba(255,255,255,0.12); }
+
+.error-label {
+    -fx-text-fill: #9b2226;
+    -fx-font-size: 13px;
+    -fx-background-color: #fdeaea;
+    -fx-padding: 8px 10px;
+    -fx-background-radius: 4px;
+    -fx-border-color: #f5c2c2;
+    -fx-border-radius: 4px;
+}
+
+.login-note {
+    -fx-text-fill: #6b6b6b;
+    -fx-font-size: 12px;
+}
+
+.session-info {
+    -fx-text-fill: #2d6a4f;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}

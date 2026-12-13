@@ -1,16 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.ProgressIndicator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-      alignment="CENTER" spacing="12.0" prefWidth="600.0" prefHeight="400.0"
-      styleClass="placeholder-screen">
-    <padding>
-        <Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/>
-    </padding>
-    <Label text="Login" styleClass="placeholder-title"/>
-    <Label text="Login screen placeholder — authentication will be implemented in Phase 2."
-           wrapText="true" maxWidth="420.0" styleClass="placeholder-body"/>
-</VBox>
+<BorderPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.wildfire.controller.LoginController"
+            prefWidth="1200.0" prefHeight="750.0"
+            styleClass="root-pane">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="16.0" styleClass="header-bar">
+            <padding>
+                <Insets top="18.0" right="28.0" bottom="18.0" left="28.0"/>
+            </padding>
+            <Label text="WILDFIRE" styleClass="header-brand"/>
+            <Label text="|" styleClass="header-separator"/>
+            <Label text="Forest Fire Reporting &amp; Detection System" styleClass="header-title"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="Secure Access" styleClass="header-tag"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox alignment="CENTER" spacing="18.0" styleClass="content-area">
+            <padding>
+                <Insets top="40.0" right="40.0" bottom="40.0" left="40.0"/>
+            </padding>
+
+            <VBox alignment="CENTER_LEFT" spacing="14.0" styleClass="login-card" maxWidth="460.0">
+                <padding>
+                    <Insets top="32.0" right="36.0" bottom="32.0" left="36.0"/>
+                </padding>
+
+                <Label text="Sign In" styleClass="login-title"/>
+                <Label text="Wildfire Forest Fire Reporting and Detection System"
+                       wrapText="true" styleClass="login-subtitle"/>
+
+                <Label text="Email" styleClass="form-label"/>
+                <TextField fx:id="emailField" promptText="name@example.com" styleClass="form-input"/>
+
+                <Label text="Password" styleClass="form-label"/>
+                <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="form-input"/>
+
+                <Label fx:id="errorLabel" text="" wrapText="true" styleClass="error-label"
+                       visible="false" managed="false"/>
+
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Button fx:id="loginButton" text="Login" onAction="#onLogin"
+                            styleClass="primary-button" defaultButton="true" prefWidth="140.0"/>
+                    <ProgressIndicator fx:id="loadingIndicator" prefWidth="28.0" prefHeight="28.0"
+                                       visible="false" managed="false"/>
+                </HBox>
+
+                <Label text="Authorized personnel only. Contact an administrator for account access."
+                       wrapText="true" styleClass="login-note"/>
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" styleClass="footer-bar">
+            <padding>
+                <Insets top="12.0" right="20.0" bottom="12.0" left="20.0"/>
+            </padding>
+            <Label text="Phase 3 - Authentication and Authorization | JavaFX + Spring Boot + PostgreSQL"
+                   styleClass="footer-text"/>
+        </HBox>
+    </bottom>
+</BorderPane>

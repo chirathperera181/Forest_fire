@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
@@ -22,7 +23,8 @@
             <Label text="|" styleClass="header-separator"/>
             <Label text="Forest Fire Reporting &amp; Detection System" styleClass="header-title"/>
             <Region HBox.hgrow="ALWAYS"/>
-            <Label text="Environment Monitoring Console" styleClass="header-tag"/>
+            <Label fx:id="currentRoleLabel" text="Role:" styleClass="header-tag"/>
+            <Button fx:id="logoutButton" text="Logout" onAction="#onLogout" styleClass="secondary-button"/>
         </HBox>
     </top>
 
@@ -38,6 +40,7 @@
                    styleClass="welcome-title"/>
             <Label text="A centralized platform for monitoring, reporting, and responding to wildfire incidents."
                    wrapText="true" maxWidth="720.0" styleClass="welcome-subtitle" fx:id="subtitleLabel"/>
+            <Label fx:id="currentUserLabel" text="" styleClass="session-info"/>
 
             <HBox alignment="CENTER" spacing="24.0">
                 <padding>
@@ -77,7 +80,7 @@
             <padding>
                 <Insets top="12.0" right="20.0" bottom="12.0" left="20.0"/>
             </padding>
-            <Label text="Phase 1 — Project Setup &amp; Architecture | JavaFX + Spring Boot + PostgreSQL"
+            <Label text="Phase 3 - Authentication and Authorization | JavaFX + Spring Boot + PostgreSQL"
                    styleClass="footer-text"/>
         </HBox>
     </bottom>
